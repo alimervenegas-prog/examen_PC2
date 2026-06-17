@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteScholar - Portal de Becas de Excelencia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="dynamic-cosmos-bg">
+        <div class="nebula-orb orb-1"></div>
+        <div class="nebula-orb orb-2"></div>
+        <div class="nebula-orb orb-3"></div>
+        <div class="moving-node node-a"></div>
+        <div class="moving-node node-b"></div>
+        <div class="moving-node node-c"></div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="badge-premium animate-pulse">
+                <i class="fa-solid fa-star text-gold"></i> Convocatoria de Beca de Alto Rendimiento
+            </div>
+            <h1>Portal de Admisión de Excelencia</h1>
+            <p>Registra tus credenciales académicas en nuestra plataforma inteligente en la nube.</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <section class="glass-container grid-form-section">
+            <div class="section-title-wrapper">
+                <div class="icon-sphere"><i class="fa-solid fa-file-signature"></i></div>
+                <h2>Formulario de Inscripción</h2>
+            </div>
+            
+            <form id="scholarship-form">
+                <div class="input-responsive-grid">
+                    <div class="input-wrapper">
+                        <label for="nombres"><i class="fa-solid fa-user"></i> Nombres</label>
+                        <input type="text" id="nombres" required placeholder="Ej. Carlos Javier">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="apellidos"><i class="fa-solid fa-users"></i> Apellidos</label>
+                        <input type="text" id="apellidos" required placeholder="Ej. Mendoza Alva">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="dni"><i class="fa-solid fa-id-card"></i> DNI / Documento</label>
+                        <input type="text" id="dni" required placeholder="Ingresa tu identificación">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="correo"><i class="fa-solid fa-envelope"></i> Correo Electrónico</label>
+                        <input type="email" id="correo" required placeholder="ejemplo@universidad.com">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="celular"><i class="fa-solid fa-phone"></i> Celular</label>
+                        <input type="tel" id="celular" required placeholder="Ej. 987654321">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="edad"><i class="fa-solid fa-cake-candles"></i> Edad</label>
+                        <input type="number" id="edad" required min="15" max="99" placeholder="Años">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="institucion"><i class="fa-solid fa-school"></i> Institución Educativa</label>
+                        <input type="text" id="institucion" required placeholder="Colegio o Universidad de origen">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="promedio"><i class="fa-solid fa-chart-line"></i> Promedio Académico</label>
+                        <input type="number" id="promedio" required min="0" max="20" step="0.01" placeholder="Ej. 17.50">
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="sexo"><i class="fa-solid fa-venus-mars"></i> Sexo</label>
+                        <select id="sexo" required>
+                            <option value="" disabled selected>Cargando opciones...</option>
+                        </select>
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="grado"><i class="fa-solid fa-user-graduate"></i> Grado Académico Actual</label>
+                        <select id="grado" required>
+                            <option value="" disabled selected>Cargando opciones...</option>
+                        </select>
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="carrera"><i class="fa-solid fa-book-bookmark"></i> Carrera de Interés</label>
+                        <select id="carrera" required>
+                            <option value="" disabled selected>Cargando opciones...</option>
+                        </select>
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="modalidad"><i class="fa-solid fa-laptop-house"></i> Modalidad de Estudio</label>
+                        <select id="modalidad" required>
+                            <option value="" disabled selected>Cargando opciones...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-wrapper full-row">
+                    <label for="observaciones"><i class="fa-solid fa-comment-dots"></i> Observaciones Adicionales</label>
+                    <textarea id="observaciones" rows="3" placeholder="Detalles de méritos extra, premios, proyectos o necesidades..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-glow-premium">
+                    <span>Procesar Registro e Inscribir</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+            <div id="toast-notification" class="toast hidden"></div>
+        </section>
+
+        <section class="glass-container data-display-section">
+            <div class="table-top-bar">
+                <div class="section-title-wrapper">
+                    <div class="icon-sphere alternate"><i class="fa-solid fa-table-list"></i></div>
+                    <h2>Postulantes Registrados</h2>
+                </div>
+                
+                <div class="luxury-filter-box">
+                    <label for="filter-sexo"><i class="fa-solid fa-filter"></i> Filtrar por Género:</label>
+                    <select id="filter-sexo">
+                        <option value="ALL">Mostrar Todos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="luxury-table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Postulante</th>
+                            <th>Identificación (DNI)</th>
+                            <th>Información de Contacto</th>
+                            <th>Perfil de Beca</th>
+                            <th>Modalidad / Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="postulantes-tbody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
